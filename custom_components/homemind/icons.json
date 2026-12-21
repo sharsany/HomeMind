@@ -1,0 +1,47 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "derived": {
+        "default": "mdi:eye-outline"
+      }
+    },
+    "button": {
+      "run_analysis": {
+        "default": "mdi:play-circle-outline"
+      }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:brain",
+        "state": {
+          "analyzing": "mdi:progress-clock",
+          "importing": "mdi:database-import"
+        }
+      },
+      "tracked_devices": {
+        "default": "mdi:devices"
+      },
+      "tracked_entities": {
+        "default": "mdi:format-list-bulleted"
+      },
+      "last_analysis": {
+        "default": "mdi:clock-check-outline"
+      },
+      "ai_engine": {
+        "default": "mdi:robot-outline"
+      },
+      "patterns_found": {
+        "default": "mdi:chart-timeline-variant"
+      },
+      "events_recorded": {
+        "default": "mdi:database"
+      },
+      "suggestions": {
+        "default": "mdi:lightbulb-on-outline"
+      },
+      "token_usage": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}

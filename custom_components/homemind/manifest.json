@@ -3,6 +3,8 @@
   "name": "HomeMind",
   "after_dependencies": [
     "automation",
+    "frontend",
+    "lovelace",
     "recorder"
   ],
   "codeowners": [
@@ -15,5 +17,5 @@
   "issue_tracker": "https://github.com/sharsany/HomeMind/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

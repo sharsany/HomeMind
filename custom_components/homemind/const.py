@@ -13,6 +13,7 @@ CONF_DEVICES: Final = "devices"
 CONF_HISTORY_DAYS: Final = "history_days"
 CONF_ANALYSIS_FREQUENCY: Final = "analysis_frequency"
 CONF_MAX_SUGGESTIONS: Final = "max_suggestions"
+CONF_DASHBOARD: Final = "dashboard"
 
 # AI engine (Phase 2)
 CONF_AI_PROVIDER: Final = "ai_provider"
@@ -28,6 +29,7 @@ MAX_HISTORY_DAYS: Final = 90
 
 DEFAULT_MAX_SUGGESTIONS: Final = 10
 MOST_SUGGESTIONS: Final = 100
+DEFAULT_DASHBOARD: Final = True
 
 # "Frequency of analysis"
 ANALYSIS_FREQUENCIES: Final[dict[str, timedelta]] = {

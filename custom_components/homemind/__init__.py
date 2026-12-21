@@ -9,7 +9,8 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
-from .const import DOMAIN
+from .const import CONF_DASHBOARD, DEFAULT_DASHBOARD, DOMAIN
+from .dashboard import async_add as async_add_dashboard
 from .manager import STORAGE_VERSION, HomeMindManager, event_db_path
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SENSOR]
@@ -25,6 +26,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: HomeMindConfigEntry) -> 
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    if entry.options.get(CONF_DASHBOARD, DEFAULT_DASHBOARD):
+        entry.async_on_unload(async_add_dashboard(hass, manager))
     return True
 
 

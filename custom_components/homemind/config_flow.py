@@ -14,6 +14,7 @@ from homeassistant.config_entries import (
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -37,10 +38,12 @@ from .const import (
     CONF_AI_PROVIDER,
     CONF_AI_URL,
     CONF_ANALYSIS_FREQUENCY,
+    CONF_DASHBOARD,
     CONF_DEVICES,
     CONF_HISTORY_DAYS,
     CONF_MAX_SUGGESTIONS,
     DEFAULT_ANALYSIS_FREQUENCY,
+    DEFAULT_DASHBOARD,
     DEFAULT_HISTORY_DAYS,
     DEFAULT_MAX_SUGGESTIONS,
     DOMAIN,
@@ -79,9 +82,9 @@ def _devices_schema(profiles: list[DeviceProfile], selected: list[str]) -> vol.S
 
 
 def _learning_schema(
-    history_days: int, frequency: str, max_suggestions: int
+    history_days: int, frequency: str, max_suggestions: int, dashboard: bool
 ) -> vol.Schema:
-    """Past data considered, frequency of analysis, suggestions per analysis."""
+    """How HomeMind learns, and whether it adds a dashboard."""
     return vol.Schema(
         {
             vol.Required(CONF_HISTORY_DAYS, default=history_days): NumberSelector(
@@ -108,6 +111,7 @@ def _learning_schema(
                     mode=NumberSelectorMode.BOX,
                 )
             ),
+            vol.Required(CONF_DASHBOARD, default=dashboard): BooleanSelector(),
         }
     )
 
@@ -117,6 +121,7 @@ def _learning_options(user_input: dict[str, Any]) -> dict[str, Any]:
         CONF_HISTORY_DAYS: int(user_input[CONF_HISTORY_DAYS]),
         CONF_ANALYSIS_FREQUENCY: user_input[CONF_ANALYSIS_FREQUENCY],
         CONF_MAX_SUGGESTIONS: int(user_input[CONF_MAX_SUGGESTIONS]),
+        CONF_DASHBOARD: bool(user_input[CONF_DASHBOARD]),
     }
 
 
@@ -335,6 +340,7 @@ class HomeMindConfigFlow(AIEngineSteps, ConfigFlow, domain=DOMAIN):
                 DEFAULT_HISTORY_DAYS,
                 DEFAULT_ANALYSIS_FREQUENCY,
                 DEFAULT_MAX_SUGGESTIONS,
+                DEFAULT_DASHBOARD,
             ),
             description_placeholders={"device_count": str(len(self._devices))},
         )
@@ -416,6 +422,7 @@ class HomeMindOptionsFlow(AIEngineSteps, OptionsFlow):
                 int(options.get(CONF_HISTORY_DAYS, DEFAULT_HISTORY_DAYS)),
                 options.get(CONF_ANALYSIS_FREQUENCY, DEFAULT_ANALYSIS_FREQUENCY),
                 int(options.get(CONF_MAX_SUGGESTIONS, DEFAULT_MAX_SUGGESTIONS)),
+                bool(options.get(CONF_DASHBOARD, DEFAULT_DASHBOARD)),
             ),
             description_placeholders={"device_count": str(len(self._devices))},
         )

@@ -14,12 +14,14 @@
         "data": {
           "history_days": "Past data considered",
           "analysis_frequency": "Frequency of analysis",
-          "max_suggestions": "Suggestions per analysis"
+          "max_suggestions": "Suggestions per analysis",
+          "dashboard": "Show the HomeMind dashboard"
         },
         "data_description": {
           "history_days": "How many days of history each analysis looks at (1 to 90).",
           "analysis_frequency": "How often HomeMind looks for new patterns automatically.",
-          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens."
+          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens.",
+          "dashboard": "Adds HomeMind to the sidebar, with all its entities, suggestions and the sensors and automations it created."
         }
       },
       "ai_provider": {
@@ -94,12 +96,14 @@
         "data": {
           "history_days": "Past data considered",
           "analysis_frequency": "Frequency of analysis",
-          "max_suggestions": "Suggestions per analysis"
+          "max_suggestions": "Suggestions per analysis",
+          "dashboard": "Show the HomeMind dashboard"
         },
         "data_description": {
           "history_days": "How many days of history each analysis looks at (1 to 90).",
           "analysis_frequency": "How often HomeMind looks for new patterns automatically.",
-          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens."
+          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens.",
+          "dashboard": "Adds HomeMind to the sidebar, with all its entities, suggestions and the sensors and automations it created."
         }
       },
       "ai_provider": {

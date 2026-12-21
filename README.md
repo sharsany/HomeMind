@@ -9,7 +9,7 @@ into automations, which it adds only after you approve them.
 > bathroom light turning on within 20 seconds. HomeMind spots the pattern and
 > offers to automate it.
 
-**Status: v0.7.0, testing.** All four phases are in: setup wizard, device
+**Status: v0.8.0, testing.** All four phases are in: setup wizard, device
 checklist, learning settings, AI engine connection, event recording, pattern
 finding, and AI-reviewed suggestions you accept or reject.
 
@@ -60,7 +60,8 @@ restart Home Assistant.
 2. Tick the devices HomeMind should learn from. Motion, door and presence
    sensors, lights, switches and locks are ticked for you.
 3. Choose **Past data considered** (1 to 90 days), **Frequency of analysis** and
-   **Suggestions per analysis** (1 to 100, default 10).
+   **Suggestions per analysis** (1 to 100, default 10), and whether to show the
+   **HomeMind dashboard** (on by default).
 4. Choose your **AI engine**, or **Set up later**. HomeMind checks the address,
    lists the server's models, and sends a short test message before saving.
 
@@ -79,6 +80,26 @@ To change your choices later, open the HomeMind integration and click
 **Configure**, then pick **Devices and learning settings** or **AI engine**.
 
 ## What it adds
+
+### The HomeMind dashboard
+
+**HomeMind** appears in the sidebar as soon as it's set up. Its dashboard has:
+
+- **Analysis**: status, last analysis, AI engine, token usage, and a **Run
+  analysis now** button.
+- **Suggestions**: how many are waiting (tap it to open Repairs), the titles
+  of waiting and skipped suggestions, and what the last analysis found.
+- **Sensors HomeMind created** and **Automations from HomeMind**: everything
+  you accepted. They appear here by themselves.
+- **Learning**: events recorded, devices and entities, and a link to change
+  HomeMind's settings.
+
+It's built fresh each time you open it, so it can't be edited there. To make
+your own version, add the same entities to one of your dashboards; they're all
+on the **HomeMind** device. To hide it, turn off **Show the HomeMind dashboard** under
+Configure. If you already have a dashboard at `/homemind`, HomeMind leaves it
+alone and doesn't add its own.
+
 
 A **HomeMind** device with:
 

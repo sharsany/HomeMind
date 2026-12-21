@@ -147,6 +147,7 @@ async def test_full_setup_flow(hass: HomeAssistant) -> None:
         CONF_HISTORY_DAYS: 90,
         CONF_ANALYSIS_FREQUENCY: "daily",
         "max_suggestions": 10,
+        "dashboard": True,
         CONF_AI_PROVIDER: "none",
     }
     await hass.async_block_till_done(wait_background_tasks=True)
