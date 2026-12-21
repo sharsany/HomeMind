@@ -1,0 +1,41 @@
+# Creates a GitHub release when main carries a version that has none yet.
+# HACS tells users about updates from releases; a tag alone isn't enough.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.server_url == 'https://github.com' # not on the Gitea copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create the release if this version has none
+        run: |
+          set -euo pipefail
+          version=$(gh api -H "Accept: application/vnd.github.raw+json" \
+            "repos/$GH_REPO/contents/custom_components/homemind/manifest.json?ref=$GITHUB_SHA" \
+            | jq -er .version)
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag already has a release."
+            exit 0
+          fi
+          # Use the tag's commit if it was pushed, else tag this commit.
+          commit=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha 2>/dev/null) \
+            || commit="$GITHUB_SHA"
+          gh api "repos/$GH_REPO/commits/$commit" --jq .commit.message \
+            | tail -n +3 | grep -v '^Co-Authored-By:' > notes.md || true
+          gh release create "$tag" --target "$commit" \
+            --title "HomeMind $version" --notes-file notes.md
