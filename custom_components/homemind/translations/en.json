@@ -1,0 +1,254 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Welcome to HomeMind",
+        "description": "HomeMind found {device_count} devices in your home. Tick the devices it should learn from. Their data stays in Home Assistant until you connect an AI engine, which is a later step.\n\nWe pre-ticked {suggested_count} devices that usually show how your home is used: motion, door and presence sensors, lights, switches, locks and similar.",
+        "data": {
+          "devices": "Devices to learn from"
+        }
+      },
+      "learning": {
+        "title": "Learning settings",
+        "description": "HomeMind will learn from {device_count} devices. Choose how much history it looks at and how often it looks for new patterns. You can change these later, and run an analysis at any time with the Run analysis now button.",
+        "data": {
+          "history_days": "Past data considered",
+          "analysis_frequency": "Frequency of analysis",
+          "max_suggestions": "Suggestions per analysis"
+        },
+        "data_description": {
+          "history_days": "How many days of history each analysis looks at (1 to 90).",
+          "analysis_frequency": "How often HomeMind looks for new patterns automatically.",
+          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens."
+        }
+      },
+      "ai_provider": {
+        "title": "AI engine",
+        "description": "Choose the AI engine HomeMind uses to review the patterns it finds and write automations. A local engine keeps all data on your network. A cloud engine receives short summaries of patterns, such as 'bedroom motion is followed by the bathroom light', never your raw history.\n\nYou can also skip this and set it up later under Configure.",
+        "data": {
+          "ai_provider": "Engine type"
+        }
+      },
+      "ai_connection": {
+        "title": "Connect to the AI engine",
+        "description": "Enter the engine's address, including the port and /v1 where the server uses it. For example: http://192.168.1.100:8000/v1 for SGLang or vLLM, or http://192.168.1.10:11434/v1 for Ollama.",
+        "data": {
+          "ai_url": "Address (URL)",
+          "ai_api_key": "API key"
+        },
+        "data_description": {
+          "ai_url": "The OpenAI-compatible base URL. HomeMind adds /models and /chat/completions to it.",
+          "ai_api_key": "Required for cloud engines. Local engines usually need none. Leave blank to keep the key you saved before."
+        }
+      },
+      "ai_model": {
+        "title": "Choose a model",
+        "description": "The engine offers {model_count} models. Pick one, or type a name. HomeMind sends a short test message before saving.",
+        "data": {
+          "ai_model": "Model"
+        }
+      },
+      "ai_model_manual": {
+        "title": "Choose a model",
+        "description": "This engine doesn't list its models, so type the model name. For Perplexity, for example: sonar or sonar-pro. HomeMind sends a short test message before saving.",
+        "data": {
+          "ai_model": "Model"
+        }
+      }
+    },
+    "error": {
+      "no_selection": "Tick at least one device.",
+      "cannot_connect": "Couldn't reach the AI engine. Check the address and port. Details: {error}",
+      "timeout": "The AI engine didn't answer in time. Details: {error}",
+      "invalid_auth": "The AI engine rejected the API key. Details: {error}",
+      "model_not_found": "The engine doesn't have that model, or the address is wrong. Details: {error}",
+      "bad_response": "The engine answered, but not like an OpenAI-compatible server. Details: {error}",
+      "api_key_required": "This engine needs an API key.",
+      "unknown": "Something unexpected went wrong. Details: {error}"
+    },
+    "abort": {
+      "already_configured": "HomeMind is already set up. Use Configure to change its settings.",
+      "single_instance_allowed": "HomeMind is already set up. Use Configure to change its settings.",
+      "no_devices": "HomeMind found no devices it can learn from."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HomeMind settings",
+        "menu_options": {
+          "devices": "Devices and learning settings",
+          "ai_provider": "AI engine"
+        }
+      },
+      "devices": {
+        "title": "Devices to learn from",
+        "description": "Your home has {device_count} devices HomeMind can learn from. Tick the ones to include.",
+        "data": {
+          "devices": "Devices to learn from"
+        }
+      },
+      "learning": {
+        "title": "Learning settings",
+        "description": "HomeMind will learn from {device_count} devices.",
+        "data": {
+          "history_days": "Past data considered",
+          "analysis_frequency": "Frequency of analysis",
+          "max_suggestions": "Suggestions per analysis"
+        },
+        "data_description": {
+          "history_days": "How many days of history each analysis looks at (1 to 90).",
+          "analysis_frequency": "How often HomeMind looks for new patterns automatically.",
+          "max_suggestions": "The most new suggestions one analysis may add (1 to 100). It may find fewer. Asking for many takes longer and uses more AI tokens."
+        }
+      },
+      "ai_provider": {
+        "title": "AI engine",
+        "description": "Choose the AI engine HomeMind uses to review the patterns it finds and write automations. A local engine keeps all data on your network. A cloud engine receives short summaries of patterns, such as 'bedroom motion is followed by the bathroom light', never your raw history.\n\nYou can also skip this and set it up later under Configure.",
+        "data": {
+          "ai_provider": "Engine type"
+        }
+      },
+      "ai_connection": {
+        "title": "Connect to the AI engine",
+        "description": "Enter the engine's address, including the port and /v1 where the server uses it. For example: http://192.168.1.100:8000/v1 for SGLang or vLLM, or http://192.168.1.10:11434/v1 for Ollama.",
+        "data": {
+          "ai_url": "Address (URL)",
+          "ai_api_key": "API key"
+        },
+        "data_description": {
+          "ai_url": "The OpenAI-compatible base URL. HomeMind adds /models and /chat/completions to it.",
+          "ai_api_key": "Required for cloud engines. Local engines usually need none. Leave blank to keep the key you saved before."
+        }
+      },
+      "ai_model": {
+        "title": "Choose a model",
+        "description": "The engine offers {model_count} models. Pick one, or type a name. HomeMind sends a short test message before saving.",
+        "data": {
+          "ai_model": "Model"
+        }
+      },
+      "ai_model_manual": {
+        "title": "Choose a model",
+        "description": "This engine doesn't list its models, so type the model name. For Perplexity, for example: sonar or sonar-pro. HomeMind sends a short test message before saving.",
+        "data": {
+          "ai_model": "Model"
+        }
+      }
+    },
+    "error": {
+      "no_selection": "Tick at least one device.",
+      "cannot_connect": "Couldn't reach the AI engine. Check the address and port. Details: {error}",
+      "timeout": "The AI engine didn't answer in time. Details: {error}",
+      "invalid_auth": "The AI engine rejected the API key. Details: {error}",
+      "model_not_found": "The engine doesn't have that model, or the address is wrong. Details: {error}",
+      "bad_response": "The engine answered, but not like an OpenAI-compatible server. Details: {error}",
+      "api_key_required": "This engine needs an API key.",
+      "unknown": "Something unexpected went wrong. Details: {error}"
+    }
+  },
+  "selector": {
+    "analysis_frequency": {
+      "options": {
+        "hourly": "Every hour",
+        "every_6_hours": "Every 6 hours",
+        "every_12_hours": "Every 12 hours",
+        "daily": "Every day",
+        "weekly": "Every week"
+      }
+    },
+    "ai_provider": {
+      "options": {
+        "openai_compatible": "Local server, OpenAI-compatible (SGLang, vLLM, LM Studio, LocalAI)",
+        "ollama": "Ollama",
+        "xai": "xAI Grok (cloud)",
+        "perplexity": "Perplexity (cloud)",
+        "openai": "OpenAI (cloud)",
+        "none": "Set up later"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "run_analysis": {
+        "name": "Run analysis now"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "analyzing": "Analyzing",
+          "importing": "Importing history"
+        }
+      },
+      "tracked_devices": {
+        "name": "Devices learned from"
+      },
+      "tracked_entities": {
+        "name": "Entities learned from"
+      },
+      "last_analysis": {
+        "name": "Last analysis"
+      },
+      "ai_engine": {
+        "name": "AI engine"
+      },
+      "patterns_found": {
+        "name": "Patterns found"
+      },
+      "events_recorded": {
+        "name": "Events recorded"
+      },
+      "suggestions": {
+        "name": "Suggestions"
+      },
+      "token_usage": {
+        "name": "Token usage"
+      }
+    }
+  },
+  "issues": {
+    "suggestion": {
+      "title": "HomeMind suggestion: {title}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{title}",
+            "description": "{explanation}\n\n**Why consider it:** {why}\n\n**What the AI saw in your data:** {data}\n\n**What HomeMind measured:** {evidence}\n\n**The automation:** {summary}.\n\n**Worth knowing:** {concerns}\n\nIf you add it, it appears under Settings > Automations, where you can change or delete it.",
+            "menu_options": {
+              "accept": "Add this automation",
+              "snooze": "Skip for 7 days",
+              "reject": "No thanks, don't suggest this again"
+            }
+          }
+        },
+        "abort": {
+          "create_failed": "HomeMind couldn't add the automation: {error}",
+          "already_decided": "You've already decided on this suggestion."
+        }
+      }
+    },
+    "sensor_suggestion": {
+      "title": "HomeMind sensor idea: {title}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{title}",
+            "description": "{explanation}\n\n**Why consider it:** {why}\n\n**What the AI saw in your data:** {data}\n\n**How it would have behaved:** {evidence}\n\n**The rule:** {summary}.\n\n**Worth knowing:** {concerns}\n\nIf you create it, it appears as a binary sensor on the HomeMind device. Use it in your own automations, for example to send a notification when it turns on.",
+            "menu_options": {
+              "accept": "Create this sensor",
+              "snooze": "Skip for 7 days",
+              "reject": "No thanks, don't suggest this again"
+            }
+          }
+        },
+        "abort": {
+          "create_failed": "HomeMind couldn't create the sensor: {error}",
+          "already_decided": "You've already decided on this suggestion."
+        }
+      }
+    }
+  }
+}
